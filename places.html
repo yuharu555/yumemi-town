@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゆめみ町 場所</title>
+<style>
+  body{font-family:sans-serif;margin:0;background:#fdfaf2;color:#333;line-height:1.7}
+  header{background:#7fb6d9;color:#fff;padding:28px 20px;text-align:center}
+  header h1{margin:0;font-size:28px}
+  header p{margin:4px 0 0;opacity:.9}
+  main{max-width:820px;margin:0 auto;padding:20px}
+  section{background:#fff;border:1px solid #e5ddc8;border-radius:12px;padding:18px 20px;margin-bottom:18px}
+  h2{margin-top:0;font-size:20px;border-bottom:2px solid #f0e6cc;padding-bottom:6px}
+  img.map{width:100%;height:auto;border-radius:8px}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #e5ddc8;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#faf3dd;width:28%}
+  ul{margin:6px 0;padding-left:20px}
+  .note{font-size:14px;color:#666}
+  .navbar{position:sticky;top:0;z-index:100;background:#5b9ec4;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 16px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .navbar .brand{font-weight:bold;font-size:18px;color:#fff;text-decoration:none}
+  .nav-links{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+  .nav-links a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;display:block}
+  .nav-links a:hover{background:rgba(255,255,255,.2)}
+  .nav-links a.active{background:rgba(255,255,255,.3);font-weight:bold}
+  .hamburger{display:none;background:none;border:0;cursor:pointer;
+    width:44px;height:44px;padding:10px;flex-direction:column;justify-content:space-between}
+  .hamburger span{display:block;height:3px;background:#fff;border-radius:2px;
+    transition:transform .25s,opacity .25s}
+  .hamburger.open span:nth-child(1){transform:translateY(10.5px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-10.5px) rotate(-45deg)}
+  @media (max-width:719px){
+    .hamburger{display:flex}
+    .nav-links{position:absolute;top:100%;left:0;right:0;background:#5b9ec4;
+      flex-direction:column;gap:0;padding:0 12px;
+      max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+    .nav-links.open{max-height:320px;padding:8px 12px 12px}
+    .nav-links li{border-top:1px solid rgba(255,255,255,.25)}
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="index.html">ゆめみ町</a>
+  <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">町の概要</a></li>
+    <li><a href="map.html">概略図</a></li>
+    <li><a href="places.html" class="active">場所</a></li>
+    <li><a href="people.html">住人</a></li>
+    <li><a href="day.html">町の1日</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>ゆめみ町</h1>
+  <p>海辺の小さな町の設定まとめ</p>
+</header>
+<main>
+
+<section>
+<h2>場所</h2>
+  <table>
+    <tr><th>天文台</th><td>丘の上。プラネタリウム併設。華凛の星空ガイドの拠点。施設は一般的な名称で呼ぶ。</td></tr>
+    <tr><th>住宅街</th><td>丘の上。穂歌のアパート、主人公の家。ゆあ・芽衣の近く。</td></tr>
+    <tr><th>合宿所</th><td>町なかの西。夕子が料理当番。30人分のカレー。</td></tr>
+    <tr><th>駅・売店</th><td>町なかの中心。萌乃の売店。朝の呼び込みが町の目覚まし。</td></tr>
+    <tr><th>花屋</th><td>町なか。撫子の配達の拠点。</td></tr>
+    <tr><th>パン屋</th><td>町なかの東。むぎの夜のパン屋。夜働く人の味方。</td></tr>
+    <tr><th>海浜広場</th><td>海沿いの西。お祭りと夕涼みの場所。</td></tr>
+    <tr><th>港</th><td>海沿い。星良のパトロール範囲。</td></tr>
+    <tr><th>遊園地</th><td>岬の上。観覧車が目印。美亜の着ぐるみのお仕事。</td></tr>
+    <tr><th>灯台</th><td>岬の先端。</td></tr>
+  </table>
+</section>
+
+</main>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  function closeMenu() {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'メニューを開く');
+  }
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    hamburger.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.navbar')) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>
+</body>
+</html>
