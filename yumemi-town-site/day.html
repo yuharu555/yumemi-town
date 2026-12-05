@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゆめみ町 町の1日</title>
+<style>
+body{font-family:"Hiragino Kaku Gothic ProN",sans-serif;margin:0;padding:0;background:#fff;color:#222;line-height:1.7;font-size:15px}
+.utility{background:#eaf2f9;font-size:12px;padding:4px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;border-bottom:1px solid #c9d9ea}
+.utility button,.utility input{font-size:12px}
+.utility .search-results{background:#fff;border:1px solid #999;padding:2px 8px}
+header{background:#fff;color:#123a5c;padding:12px 16px;border-bottom:4px solid #1f5fa8;display:flex;align-items:center;gap:14px}
+header h1{margin:0;font-size:30px;letter-spacing:.15em;color:#123a5c}
+header p{margin:2px 0 0;color:#555;font-size:13px}
+main{max-width:1080px;margin:0 auto;padding:0}
+section{background:#fff;border:none;border-radius:0;padding:0;margin:0 0 24px}
+h2{margin:0 0 12px;font-size:20px;background:#eaf2f9;border-left:8px solid #1f5fa8;border-bottom:1px solid #1f5fa8;padding:6px 10px;color:#123a5c}
+img.map{width:100%;height:auto;border:1px solid #bbb}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eaf2f9;width:28%}
+ul{margin:6px 0;padding-left:22px}
+.note{font-size:13px;color:#555}
+.breadcrumb{font-size:13px;color:#555;padding:6px 2px}
+.breadcrumb a{color:#1f5fa8}
+.emergency{background:#c00;color:#fff;padding:8px 12px;font-weight:bold;margin-bottom:16px}
+.news{list-style:none;padding:0;margin:0}
+.news li{border-bottom:1px dotted #999;padding:6px 2px}
+.tag{display:inline-block;background:#1f5fa8;color:#fff;font-size:11px;padding:0 6px;margin:0 6px;border-radius:2px}
+.tag.event{background:#2e7d32}.tag.recruit{background:#b26a00}
+.contact{border:1px solid #999;background:#f7f7f7;padding:8px 12px;font-size:13px}
+.banner{display:flex;gap:8px;flex-wrap:wrap}
+.banner a{border:1px solid #1f5fa8;color:#1f5fa8;text-decoration:none;padding:10px 14px;background:#eaf2f9;font-weight:bold}
+footer{background:#123a5c;color:#fff;padding:16px;font-size:13px;margin-top:32px}
+footer p{margin:2px 0}
+footer a{color:#fff}
+.navbar{position:sticky;top:0;z-index:100;background:#1f5fa8;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0}
+.navbar .brand{font-weight:bold;font-size:16px;color:#fff;text-decoration:none;padding:10px 14px}
+.nav-links{display:flex;gap:0;margin:0;padding:0;list-style:none;flex:1;justify-content:flex-end}
+.nav-links li{border-left:1px solid rgba(255,255,255,.5)}
+.nav-links a{color:#fff;text-decoration:none;padding:10px 16px;display:block;font-size:14px}
+.nav-links a:hover{background:#174a82}
+.nav-links a.active{background:#174a82;font-weight:bold}
+.hamburger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;padding:10px;flex-direction:column;justify-content:space-between}
+.hamburger span{display:block;height:3px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
+.hamburger.open span:nth-child(1){transform:translateY(10.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-10.5px) rotate(-45deg)}
+html.kuro .navbar{background:#000}
+html.kuro header{border-bottom-color:#000}
+html.kuro header h1{color:#000}
+html.kuro h2{background:#fff;border-left-color:#000;border-bottom-color:#000;color:#000}
+html.kuro .tag{background:#000}
+html.kuro footer{background:#000}
+@media (max-width:719px){
+.hamburger{display:flex}
+.nav-links{position:absolute;top:100%;left:0;right:0;background:#1f5fa8;flex-direction:column;flex:none;padding:0;max-height:0;overflow:hidden;transition:max-height .3s ease}
+.nav-links.open{max-height:320px}
+.nav-links li{border-left:none;border-top:1px solid rgba(255,255,255,.4)}
+}
+</style>
+</head>
+<body>
+<div class="utility">
+<span>文字サイズ <button data-fontsize="13">小</button><button data-fontsize="15">標準</button><button data-fontsize="18">大</button></span>
+<button id="colorToggle">色合い変更</button>
+<button id="readAloud">音声読み上げ</button>
+<a href="english.html">Foreign Language</a>
+<form id="siteSearch"><input id="searchInput" type="search" placeholder="サイト内検索" aria-label="サイト内検索"><button type="submit">検索</button> <span id="searchResults" class="search-results" style="display:none"></span></form>
+</div>
+<nav class="navbar">
+  <a class="brand" href="index.html">ゆめみ町</a>
+  <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">町の概要</a></li>
+    <li><a href="map.html">概略図</a></li>
+    <li><a href="places.html">場所</a></li>
+    <li><a href="people.html">住人</a></li>
+    <li><a href="day.html" class="active">町の1日</a></li>
+  </ul>
+</nav>
+<header>
+<svg class="emblem" width="54" height="54" viewBox="0 0 54 54" aria-label="ゆめみ町章">
+<circle cx="27" cy="27" r="25" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<path d="M8 34 q6 -6 12 0 q6 6 12 0 q6 -6 12 0" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<path d="M27 10 l2.5 5.5 6 .7 -4.4 4.1 1.2 5.9 -5.3 -3 -5.3 3 1.2 -5.9 -4.4 -4.1 6 -.7 z" fill="#1f5fa8"/>
+</svg>
+<div>
+<h1>ゆめみ町</h1>
+<p>星と海のまち ― ゆめみ町公式ホームページ</p>
+</div>
+</header>
+<main>
+<div class="breadcrumb"><a href="index.html">トップ</a> ＞ 町の1日</div>
+<section>
+<h2>町の1日</h2>
+  <ul>
+    <li>朝：港と萌乃の売店の呼び込み</li>
+    <li>昼：撫子の配達、美亜の遊園地</li>
+    <li>夕：夕子の合宿所、住宅街の買い物</li>
+    <li>夜：むぎのパン屋 → 天文台で華凛の星空ガイド</li>
+  </ul>
+</section>
+<p class="note">更新日：2026年12月5日</p>
+<div class="contact">このページに関するお問い合わせ：ゆめみ町役場 観光課　電話：0000-00-0000</div>
+</main>
+<footer>
+<p><strong>ゆめみ町役場</strong>　〒000-0000　ゆめみ町中央1丁目1番地　電話：0000-00-0000（代表）</p>
+<p>開庁時間：平日 午前8時30分から午後5時15分まで（土曜・日曜・祝日・年末年始を除く）</p>
+<p><a href="sitemap.html">サイトマップ</a> ｜ <a href="privacy.html">プライバシーポリシー</a> ｜ <a href="accessibility.html">アクセシビリティ方針</a></p>
+<p>公式SNS：<a href="#">X</a> ｜ <a href="#">LINE</a> ｜ <a href="#">YouTube</a></p>
+<p>このサイトは、創作した町「ゆめみ町」の設定をまとめたものです。実在の自治体ではありません。</p>
+<p>© 2026 Yumemi Town.</p>
+</footer>
+<script>
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+function closeMenu(){navLinks.classList.remove('open');hamburger.classList.remove('open');hamburger.setAttribute('aria-expanded','false');}
+hamburger.addEventListener('click',()=>{const o=navLinks.classList.toggle('open');hamburger.classList.toggle('open',o);hamburger.setAttribute('aria-expanded',String(o));});
+document.addEventListener('click',(e)=>{if(!e.target.closest('.navbar'))closeMenu();});
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeMenu();});
+document.querySelectorAll('[data-fontsize]').forEach(b=>b.addEventListener('click',()=>{document.body.style.fontSize=b.dataset.fontsize+'px';}));
+document.getElementById('colorToggle').addEventListener('click',()=>{document.documentElement.classList.toggle('kuro');});
+document.getElementById('readAloud').addEventListener('click',()=>{
+if(speechSynthesis.speaking){speechSynthesis.cancel();return;}
+const u=new SpeechSynthesisUtterance(document.querySelector('main').innerText);u.lang='ja-JP';speechSynthesis.speak(u);});
+const INDEX=[
+{t:'町の概要',u:'index.html',k:'概要 トップ はじめに'},
+{t:'概略図',u:'map.html',k:'地図 概略図 位置 マップ'},
+{t:'場所',u:'places.html',k:'天文台 港 遊園地 灯台 合宿所 駅 花屋 パン屋 海浜広場 住宅街'},
+{t:'住人',u:'people.html',k:'撫子 美亜 むぎ 華凛 ゆあ 穂歌 芽衣 星良 夕子 萌乃 住民'},
+{t:'町の1日',u:'day.html',k:'朝 昼 夕 夜 一日 生活'}];
+const form=document.getElementById('siteSearch');
+const box=document.getElementById('searchResults');
+form.addEventListener('submit',(e)=>{e.preventDefault();
+const q=document.getElementById('searchInput').value.trim();
+const hits=INDEX.filter(p=>p.t.includes(q)||p.k.includes(q));
+box.innerHTML=hits.length?hits.map(h=>'<a href="'+h.u+'">'+h.t+'</a>').join(' ／ '):'見つかりませんでした';
+box.style.display='inline-block';});
+</script>
+</body>
+</html>
